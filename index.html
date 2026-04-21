@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Data Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Stock Data Visualizer</h1>
+
+        <form method="POST">
+            <label for="symbol">Stock Symbol:</label>
+            <select name="symbol" id="symbol" required>
+                <option value="">Select a stock</option>
+                {% for symbol in symbols %}
+                    <option value="{{ symbol }}">{{ symbol }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="chart_type">Chart Type:</label>
+            <select name="chart_type" id="chart_type" required>
+                <option value="line">Line</option>
+                <option value="bar">Bar</option>
+            </select>
+
+            <label for="time_series">Time Series:</label>
+            <select name="time_series" id="time_series" required>
+                <option value="TIME_SERIES_DAILY">Daily</option>
+                <option value="TIME_SERIES_WEEKLY">Weekly</option>
+                <option value="TIME_SERIES_MONTHLY">Monthly</option>
+            </select>
+
+            <label for="start_date">Start Date:</label>
+            <input type="date" name="start_date" id="start_date" required>
+
+            <label for="end_date">End Date:</label>
+            <input type="date" name="end_date" id="end_date" required>
+
+            <button type="submit">Generate Chart</button>
+        </form>
+
+        {% if errors %}
+            <div class="errors">
+                <ul>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% if chart_html %}
+            <div class="chart">
+                {{ chart_html | safe }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
